@@ -2,6 +2,8 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import ScrollReveal from '../components/ScrollReveal';
 import Accordion from '../components/Accordion';
+import AdSlot from '../components/AdSlot';
+import { AD_SLOTS } from '../ads/config';
 
 const faqs = [
   {
@@ -83,6 +85,10 @@ const Faq = () => (
         ))}
       </div>
     </section>
+
+    {/* Ad after the question list, with padding on both sides to keep it clear of the
+        accordion above and the buttons below. */}
+    <AdSlot slot={AD_SLOTS.faqEnd} className="max-w-3xl mx-auto px-4 pb-12" />
 
     <section className="py-16 px-4 bg-surface">
       <div className="max-w-3xl mx-auto text-center">

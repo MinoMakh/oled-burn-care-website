@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { Monitor, Sun, AlertTriangle, Shield, CheckCircle, X, Zap } from 'lucide-react';
 import ScrollReveal from '../components/ScrollReveal';
 import PlayStoreButton from '../components/PlayStoreButton';
+import AdSlot from '../components/AdSlot';
+import { AD_SLOTS } from '../ads/config';
 
 const preventionTips = [
   { title: 'Reduce Brightness', desc: 'Keep brightness below 50-60% when possible. Higher brightness accelerates pixel wear exponentially.' },
@@ -104,6 +106,8 @@ const Learn = () => (
        </div>
      </article>
 
+     <AdSlot slot={AD_SLOTS.learnArticle} className="max-w-4xl mx-auto px-4" />
+
      <article id="causes" className="py-16 px-4">
       <div className="max-w-4xl mx-auto">
         <ScrollReveal>
@@ -163,6 +167,8 @@ const Learn = () => (
          </div>
        </div>
      </article>
+
+     <AdSlot slot={AD_SLOTS.learnArticle} className="max-w-4xl mx-auto px-4" />
 
      <section className="py-16 px-4">
       <div className="max-w-4xl mx-auto">

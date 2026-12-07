@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Smartphone } from 'lucide-react';
+import ConsentSettingsLink from './ConsentSettingsLink';
 
 const Footer = () => (
   <footer className="bg-surface border-t border-border" aria-label="Site footer">
@@ -73,10 +74,11 @@ const Footer = () => (
         <p className="text-muted text-sm">
           &copy; {new Date().getFullYear()} OLED Burn Care. All rights reserved.
         </p>
-        <div className="flex space-x-6">
+        <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
           <Link to="/privacy-policy" className="text-muted hover:text-lime transition-colors text-sm">
             Privacy Policy
           </Link>
+          <ConsentSettingsLink className="text-muted hover:text-lime transition-colors text-sm" />
           <Link to="/contact" className="text-muted hover:text-lime transition-colors text-sm">
             Contact
           </Link>

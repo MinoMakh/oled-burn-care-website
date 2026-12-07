@@ -5,6 +5,18 @@
     <link rel="icon" href="%PUBLIC_URL%/app_icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#CDFF00" />
+    <!-- Google AdSense: site ownership tag, then the ad + consent loader (ad units: src/components/AdSlot.js).
+         The loader runs only on the live site, so localhost and Vercel previews never request ads. -->
+    <meta name="google-adsense-account" content="ca-pub-6891924929536489" />
+    <script>
+      if (['www.oledburncare.com', 'oledburncare.com'].indexOf(window.location.hostname) !== -1) {
+        var adsenseLoader = document.createElement('script');
+        adsenseLoader.async = true;
+        adsenseLoader.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6891924929536489';
+        adsenseLoader.crossOrigin = 'anonymous';
+        document.head.appendChild(adsenseLoader);
+      }
+    </script>
     <meta
       name="description"
       content="Free OLED burn-in fix tool, scanner, and comprehensive guide. Understand, prevent, and fix OLED burn-in with our online pixel refresh tool and Android app."

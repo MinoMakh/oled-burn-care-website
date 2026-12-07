@@ -4,6 +4,8 @@ import { Smartphone, Shield, Zap, Moon, ChevronRight, ArrowRight, Monitor, Alert
 import ScrollReveal from '../components/ScrollReveal';
 import HeroCanvas from '../components/HeroCanvas';
 import PlayStoreButton from '../components/PlayStoreButton';
+import AdSlot from '../components/AdSlot';
+import { AD_SLOTS } from '../ads/config';
 
 const causes = [
   {
@@ -144,6 +146,9 @@ const Home = () => (
         </div>
       </div>
     </section>
+
+    {/* Ad between two text sections, away from the hero and tool buttons. */}
+    <AdSlot slot={AD_SLOTS.homeMid} className="max-w-4xl mx-auto px-4" />
 
     <section className="py-20 px-4 relative overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-r from-lime/5 to-transparent" />

@@ -40,6 +40,11 @@
   }
 }
 
+/* AdSense: hide units Google could not fill (Google's recommended CSS), so they take no space. */
+ins.adsbygoogle[data-ad-status="unfilled"] {
+  display: none !important;
+}
+
 @layer components {
   .scan-lines {
     background: repeating-linear-gradient(

@@ -2,6 +2,8 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { Play, Pause, Square, Maximize, Minimize, Zap, ArrowLeft, AlertTriangle, CheckCircle } from 'lucide-react';
 import PlayStoreButton from '../components/PlayStoreButton';
+import AdSlot from '../components/AdSlot';
+import { AD_SLOTS } from '../ads/config';
 
 const Fix = () => {
   const canvasRef = useRef(null);
@@ -333,6 +335,11 @@ const Fix = () => {
           </div>
         </div>
       )}
+
+      {/* Ad below the "How It Works" text, far from the canvas and its buttons. It stays
+          mounted while fullscreen (hidden behind the tool), so toggling fullscreen never
+          requests a new ad on the same page view. */}
+      <AdSlot slot={AD_SLOTS.fixBelowContent} className="max-w-5xl mx-auto px-4 pb-16" />
     </main>
   );
 };
