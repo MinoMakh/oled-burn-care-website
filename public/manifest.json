@@ -4,10 +4,16 @@
   "description": "Free OLED burn-in scanner, pixel refresh for image retention, and practical guides to preventing burn-in on OLED and AMOLED displays.",
   "icons": [
     {
+      "src": "icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any"
+    },
+    {
       "src": "app_icon.png",
       "type": "image/png",
       "sizes": "512x512",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ],
   "start_url": ".",
