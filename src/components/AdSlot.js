@@ -38,7 +38,7 @@ const AdSlot = ({ slot, className = '' }) => {
     if (process.env.NODE_ENV === 'production') return null;
     return (
       <div className={className}>
-        <div className="border border-dashed border-border rounded-lg py-6 text-center text-xs font-mono text-muted">
+        <div className="rounded-2xl border border-dashed border-line-strong py-6 text-center text-xs text-faint">
           Ad slot {slot} (ads load only on www.oledburncare.com)
         </div>
       </div>
@@ -48,7 +48,7 @@ const AdSlot = ({ slot, className = '' }) => {
   return (
     <aside aria-label="Advertisement" className={`${filled ? 'py-6' : ''} ${className}`}>
       {filled && (
-        <p className="text-center text-[11px] uppercase tracking-widest text-muted/70 mb-2 font-mono">
+        <p className="mb-2 text-center text-xs text-faint">
           Advertisements
         </p>
       )}

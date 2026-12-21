@@ -1,7 +1,10 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Mail, Smartphone, CheckCircle } from 'lucide-react';
-import ScrollReveal from '../components/ScrollReveal';
+import { CheckCircle } from 'lucide-react';
+import { PLAY_STORE_URL } from '../components/PlayStoreButton';
+
+const FIELD =
+  'w-full rounded-xl border border-line-strong bg-raised px-4 py-3 text-white placeholder:text-faint transition-colors duration-150 focus:border-glow focus:outline-none disabled:opacity-60';
 
 const Contact = () => {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
@@ -40,145 +43,113 @@ const Contact = () => {
   };
 
   return (
-    <main className="bg-void min-h-screen pt-28 pb-20 px-4">
-      <div className="max-w-4xl mx-auto">
-        <ScrollReveal>
-          <p className="text-lime font-mono text-sm uppercase tracking-widest mb-2">
-            &gt; Get in touch
-          </p>
-          <h1 className="text-3xl sm:text-5xl font-bold font-mono mb-6">
-            Contact <span className="text-lime">Us</span>
-          </h1>
-          <p className="text-muted text-lg mb-12">
+    <main className="mx-auto max-w-page px-5 pt-16 sm:px-7">
+      <div className="grid gap-14 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
+        <div>
+          <h1 className="text-[40px] font-semibold leading-[1.04] tracking-display sm:text-[60px]">Contact us</h1>
+          <p className="mt-5 max-w-[440px] text-lg text-dim sm:text-[19px]">
             Have questions or feedback? We&apos;d love to hear from you.
           </p>
-        </ScrollReveal>
 
-        <div className="grid md:grid-cols-2 gap-6 mb-8">
-          <ScrollReveal>
-            <div className="glass-card rounded-xl p-6 space-y-6">
-              <div className="flex items-start gap-4">
-                <div className="bg-lime/10 w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0">
-                  <Mail className="w-5 h-5 text-lime" />
-                </div>
-                <div>
-                  <h3 className="text-white font-mono font-semibold mb-1">Email Us</h3>
-                  <a href="mailto:alimakhloufj.apps@gmail.com" className="text-lime hover:text-lime-hover transition-colors text-sm">
-                    alimakhloufj.apps@gmail.com
-                  </a>
-                </div>
-              </div>
-              <div className="flex items-start gap-4">
-                <div className="bg-lime/10 w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0">
-                  <Smartphone className="w-5 h-5 text-lime" />
-                </div>
-                <div>
-                  <h3 className="text-white font-mono font-semibold mb-1">Support</h3>
-                  <p className="text-muted text-sm">We typically respond within 24 hours</p>
-                </div>
-              </div>
+          <dl className="mt-12 max-w-[440px] border-t border-line">
+            <div className="border-b border-line py-5">
+              <dt className="text-sm text-dim">Email</dt>
+              <dd className="mt-1">
+                <a href="mailto:alimakhloufj.apps@gmail.com" className="link">
+                  alimakhloufj.apps@gmail.com
+                </a>
+              </dd>
             </div>
-          </ScrollReveal>
-
-          <ScrollReveal delay={100}>
-            <div className="glass-card rounded-xl p-6">
-              <h3 className="text-white font-mono font-semibold mb-4">Quick Links</h3>
-              <ul className="space-y-3">
-                <li>
-                  <a
-                    href="https://play.google.com/store/apps/details?id=com.oledcare.oledburncare&pcampaignid=web_share"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-lime hover:text-lime-hover transition-colors text-sm"
-                  >
-                    Download on Google Play &rarr;
-                  </a>
-                </li>
-                <li>
-                  <Link to="/fix" className="text-lime hover:text-lime-hover transition-colors text-sm">
-                    Try the Fix Tool &rarr;
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/privacy-policy" className="text-lime hover:text-lime-hover transition-colors text-sm">
-                    Privacy Policy &rarr;
-                  </Link>
-                </li>
-              </ul>
+            <div className="border-b border-line py-5">
+              <dt className="text-sm text-dim">Support</dt>
+              <dd className="mt-1 text-white">We typically respond within 24 hours</dd>
             </div>
-          </ScrollReveal>
+            <div className="border-b border-line py-5">
+              <dt className="text-sm text-dim">Quick links</dt>
+              <dd className="mt-2 flex flex-col items-start gap-2">
+                <a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer" className="link">
+                  Download on Google Play
+                </a>
+                <Link to="/fix" className="link">
+                  Try the Fix Tool
+                </Link>
+                <Link to="/privacy-policy" className="link">
+                  Privacy Policy
+                </Link>
+              </dd>
+            </div>
+          </dl>
         </div>
 
-        <ScrollReveal delay={200}>
-          <div className="glass-card rounded-xl p-8">
-            <h2 className="text-2xl font-bold font-mono mb-6">Send Us a Message</h2>
+        <section aria-labelledby="contact-form" className="rounded-3xl border border-line bg-panel p-6 sm:p-10">
+          <h2 id="contact-form" className="text-2xl font-semibold tracking-heading">
+            Send us a message
+          </h2>
 
-            {submitted ? (
-              <div className="bg-lime/10 border border-lime rounded-xl p-8 text-center">
-                <CheckCircle className="w-12 h-12 text-lime mx-auto mb-4" />
-                <h3 className="text-white font-mono font-semibold text-xl mb-2">Message Sent!</h3>
-                <p className="text-muted">We&apos;ll get back to you as soon as possible.</p>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-6">
-                {error && (
-                  <div className="bg-red-500/10 border border-red-500/30 rounded-lg p-4 text-red-400 text-sm">
-                    {error}
-                  </div>
-                )}
-                <div>
-                  <label htmlFor="name" className="block text-white font-mono font-semibold text-sm mb-2">
-                    Name
-                  </label>
-                  <input
-                    id="name"
-                    type="text"
-                    value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full bg-void border border-border rounded-lg px-4 py-3 text-white focus:border-lime focus:outline-none focus:ring-1 focus:ring-lime/30 transition-all"
-                    placeholder="Your name"
-                    disabled={submitting}
-                  />
-                </div>
-                <div>
-                  <label htmlFor="email" className="block text-white font-mono font-semibold text-sm mb-2">
-                    Email
-                  </label>
-                  <input
-                    id="email"
-                    type="email"
-                    value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full bg-void border border-border rounded-lg px-4 py-3 text-white focus:border-lime focus:outline-none focus:ring-1 focus:ring-lime/30 transition-all"
-                    placeholder="your.email@example.com"
-                    disabled={submitting}
-                  />
-                </div>
-                <div>
-                  <label htmlFor="message" className="block text-white font-mono font-semibold text-sm mb-2">
-                    Message
-                  </label>
-                  <textarea
-                    id="message"
-                    rows="6"
-                    value={formData.message}
-                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    className="w-full bg-void border border-border rounded-lg px-4 py-3 text-white focus:border-lime focus:outline-none focus:ring-1 focus:ring-lime/30 transition-all resize-none"
-                    placeholder="How can we help you?"
-                    disabled={submitting}
-                  />
-                </div>
-                <button
-                  type="submit"
+          {submitted ? (
+            <div role="status" className="mt-8 rounded-2xl border border-line-strong bg-raised p-8 text-center">
+              <CheckCircle aria-hidden="true" className="mx-auto h-10 w-10 text-glow" />
+              <h3 className="mt-4 text-xl font-semibold">Message sent</h3>
+              <p className="mt-2 text-dim">We&apos;ll get back to you as soon as possible.</p>
+            </div>
+          ) : (
+            <form onSubmit={handleSubmit} noValidate className="mt-8 space-y-5">
+              {error && (
+                <p role="alert" className="rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300">
+                  {error}
+                </p>
+              )}
+              <div>
+                <label htmlFor="name" className="mb-2 block text-sm font-medium text-white">
+                  Name
+                </label>
+                <input
+                  id="name"
+                  type="text"
+                  autoComplete="name"
+                  value={formData.name}
+                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                  className={FIELD}
+                  placeholder="Your name"
                   disabled={submitting}
-                  className="w-full bg-lime text-void px-6 py-4 rounded-lg font-bold text-lg hover:bg-lime-hover transition-all hover:shadow-[0_0_20px_rgba(205,255,0,0.4)] disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  {submitting ? 'Sending...' : 'Send Message'}
-                </button>
-              </form>
-            )}
-          </div>
-        </ScrollReveal>
+                />
+              </div>
+              <div>
+                <label htmlFor="email" className="mb-2 block text-sm font-medium text-white">
+                  Email
+                </label>
+                <input
+                  id="email"
+                  type="email"
+                  autoComplete="email"
+                  autoCapitalize="none"
+                  value={formData.email}
+                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                  className={FIELD}
+                  placeholder="your.email@example.com"
+                  disabled={submitting}
+                />
+              </div>
+              <div>
+                <label htmlFor="message" className="mb-2 block text-sm font-medium text-white">
+                  Message
+                </label>
+                <textarea
+                  id="message"
+                  rows="6"
+                  value={formData.message}
+                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                  className={`${FIELD} resize-none`}
+                  placeholder="How can we help you?"
+                  disabled={submitting}
+                />
+              </div>
+              <button type="submit" disabled={submitting} className="btn btn-primary h-[54px] w-full text-[17px]">
+                {submitting ? 'Sending…' : 'Send message'}
+              </button>
+            </form>
+          )}
+        </section>
       </div>
     </main>
   );

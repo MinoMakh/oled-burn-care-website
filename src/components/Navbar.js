@@ -1,95 +1,108 @@
-import React, { useState, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Smartphone } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { NavLink, useLocation } from 'react-router-dom';
+import { Menu, X } from 'lucide-react';
+import Logo from './Logo';
+import { PLAY_STORE_URL } from './PlayStoreButton';
 
 const navLinks = [
-  { to: '/', label: 'Home' },
   { to: '/fix', label: 'Fix' },
   { to: '/scan', label: 'Scan' },
+  { to: '/guides', label: 'Guides' },
   { to: '/learn', label: 'Learn' },
   { to: '/faq', label: 'FAQ' },
   { to: '/contact', label: 'Contact' },
 ];
 
+const linkClass = ({ isActive }) =>
+  `text-sm transition-colors duration-150 hover:text-white ${isActive ? 'text-white' : 'text-dim'}`;
+
 const Navbar = () => {
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const location = useLocation();
+  const { pathname } = useLocation();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener('scroll', onScroll);
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  useEffect(() => setOpen(false), [pathname]);
+
   useEffect(() => {
-    setMobileOpen(false);
-  }, [location.pathname]);
+    if (!open) return undefined;
+    const onKey = (e) => e.key === 'Escape' && setOpen(false);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open]);
 
   return (
-    <nav
-      className={`fixed w-full top-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? 'bg-void/95 backdrop-blur-md border-b border-border py-2'
-          : 'bg-void/80 backdrop-blur-sm border-b border-border/50 py-3'
+    <header
+      className={`sticky top-0 z-40 border-b bg-ink/80 backdrop-blur-md transition-colors duration-200 ${
+        scrolled || open ? 'border-line' : 'border-transparent'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center">
-          <Link to="/" className="flex items-center space-x-2 group">
-            <Smartphone className="w-7 h-7 text-lime group-hover:drop-shadow-[0_0_8px_rgba(205,255,0,0.5)] transition-all" />
-            <span className="text-lg font-bold text-white font-mono tracking-tight">
-              OLED<span className="text-lime">.</span>Burn<span className="text-lime">.</span>Care
-            </span>
-          </Link>
+      <nav aria-label="Main" className="mx-auto flex h-[68px] max-w-page items-center justify-between gap-6 px-5 sm:px-7">
+        <Logo />
 
-          <div className="hidden md:flex items-center space-x-1">
-            {navLinks.map(({ to, label }) => (
-              <Link
-                key={to}
-                to={to}
-                className={`px-4 py-2 rounded-md text-sm font-medium transition-all duration-200 ${
-                  location.pathname === to
-                    ? 'text-lime bg-lime/10'
-                    : 'text-muted hover:text-lime hover:bg-lime/5'
-                }`}
-              >
+        <ul className="hidden items-center gap-8 md:flex">
+          {navLinks.map(({ to, label }) => (
+            <li key={to}>
+              <NavLink to={to} className={linkClass}>
                 {label}
-              </Link>
-            ))}
-            </div>
+              </NavLink>
+            </li>
+          ))}
+        </ul>
 
-          <button
-            className="md:hidden text-white p-2"
-            onClick={() => setMobileOpen(!mobileOpen)}
-            aria-label="Toggle navigation menu"
-          >
-            {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
-        </div>
-      </div>
+        <a
+          href={PLAY_STORE_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn btn-secondary btn-sm hidden md:inline-flex"
+        >
+          Android app
+        </a>
 
-      {mobileOpen && (
-        <div className="md:hidden bg-surface/95 backdrop-blur-md border-t border-border">
-          <div className="px-4 pt-3 pb-5 space-y-1">
+        <button
+          type="button"
+          className="-mr-2 flex h-11 w-11 items-center justify-center rounded-full text-fg md:hidden"
+          onClick={() => setOpen((v) => !v)}
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          aria-label={open ? 'Close menu' : 'Open menu'}
+        >
+          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+        </button>
+      </nav>
+
+      {open && (
+        <div id="mobile-menu" className="menu-panel border-t border-line md:hidden">
+          <ul className="mx-auto max-w-page px-5 py-3">
             {navLinks.map(({ to, label }) => (
-              <Link
-                key={to}
-                to={to}
-                className={`block px-4 py-3 rounded-md text-sm font-medium transition-all ${
-                  location.pathname === to
-                    ? 'text-lime bg-lime/10'
-                    : 'text-muted hover:text-lime hover:bg-lime/5'
-                }`}
-              >
-                {label}
-              </Link>
+              <li key={to}>
+                <NavLink
+                  to={to}
+                  className={({ isActive }) =>
+                    `flex h-12 items-center text-lg ${isActive ? 'text-white' : 'text-dim'}`
+                  }
+                >
+                  {label}
+                </NavLink>
+              </li>
             ))}
-            </div>
+          </ul>
+          <div className="mx-auto max-w-page px-5 pb-6">
+            <a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer" className="btn btn-secondary w-full">
+              Get the Android app
+            </a>
+          </div>
         </div>
       )}
-    </nav>
+    </header>
   );
 };
 
+export { navLinks };
 export default Navbar;

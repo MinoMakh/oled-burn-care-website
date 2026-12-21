@@ -3,120 +3,216 @@
 @tailwind utilities;
 
 @layer base {
-  body {
-    margin: 0;
-    font-family: 'Outfit', sans-serif;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    background-color: #0A0A0A;
-    color: #9CA3AF;
+  :root {
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    color-scheme: dark;
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    font-family: 'JetBrains Mono', monospace;
-    color: #FFFFFF;
+  html {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    @apply bg-ink font-sans text-fg antialiased;
+    font-size: 16px;
+    line-height: 1.6;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4 {
+    @apply text-white;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 
   ::selection {
-    background-color: rgba(205, 255, 0, 0.3);
-    color: #FFFFFF;
+    background-color: rgba(207, 227, 255, 0.28);
+    color: #fff;
   }
 
-  ::-webkit-scrollbar {
-    width: 8px;
+  :focus-visible {
+    outline: 2px solid #cfe3ff;
+    outline-offset: 3px;
   }
 
-  ::-webkit-scrollbar-track {
-    background: #0A0A0A;
+  /* 16px stops iOS Safari from zooming the page when a field gets focus. */
+  input, textarea, select {
+    font-size: 16px;
   }
 
-  ::-webkit-scrollbar-thumb {
-    background: #2A2A2A;
-    border-radius: 4px;
+  /* Taps fire immediately; long-pressing a control doesn't select its label. */
+  button, a, [role='button'] {
+    touch-action: manipulation;
   }
-
-  ::-webkit-scrollbar-thumb:hover {
-    background: #CDFF00;
+  button, [role='button'] {
+    user-select: none;
+    -webkit-user-select: none;
   }
 }
 
 /* AdSense: hide units Google could not fill (Google's recommended CSS), so they take no space. */
-ins.adsbygoogle[data-ad-status="unfilled"] {
+ins.adsbygoogle[data-ad-status='unfilled'] {
   display: none !important;
 }
 
 @layer components {
-  .scan-lines {
-    background: repeating-linear-gradient(
-      0deg,
-      transparent,
-      transparent 2px,
-      rgba(205, 255, 0, 0.03) 2px,
-      rgba(205, 255, 0, 0.03) 4px
-    );
+  /* Buttons: press feedback on :active (works for touch and mouse), color changes on hover. */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-full font-semibold;
+    height: 50px;
+    padding: 0 26px;
+    transition: transform 160ms var(--ease-out), background-color 150ms ease, border-color 150ms ease,
+      color 150ms ease;
+  }
+  .btn:active {
+    transform: scale(0.97);
+  }
+  .btn:disabled {
+    @apply cursor-not-allowed opacity-50;
+    transform: none;
+  }
+  .btn-sm {
+    height: 40px;
+    padding: 0 18px;
+    @apply text-sm;
+  }
+  .btn-primary {
+    @apply bg-white text-black;
+  }
+  .btn-secondary {
+    @apply border border-line-strong font-medium text-fg;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .btn-primary:hover {
+      background-color: #dfe6f0;
+    }
+    .btn-secondary:hover {
+      @apply border-dim text-white;
+    }
   }
 
-  .grid-bg {
-    background-image:
-      linear-gradient(rgba(205, 255, 0, 0.03) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(205, 255, 0, 0.03) 1px, transparent 1px);
-    background-size: 40px 40px;
+  /* Text link in the accent color. */
+  .link {
+    @apply font-medium text-glow underline decoration-glow/30 underline-offset-4;
+    transition: text-decoration-color 150ms ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .link:hover {
+      @apply decoration-glow;
+    }
   }
 
-  .lime-glow {
-    box-shadow: 0 0 20px rgba(205, 255, 0, 0.2), 0 0 60px rgba(205, 255, 0, 0.1);
+  /* Long-form guide text. Raw h2/h3/p/ul/ol/table inside .article get these styles. */
+  .article {
+    @apply text-[17px] leading-[1.75] text-dim;
+  }
+  .article > * + * {
+    margin-top: 1.25rem;
+  }
+  .article h2 {
+    @apply mt-14 text-[26px] font-semibold leading-tight tracking-heading text-white sm:text-[30px];
+    scroll-margin-top: 96px;
+  }
+  .article h3 {
+    @apply mt-10 text-lg font-semibold leading-snug text-white;
+  }
+  .article h2 + *,
+  .article h3 + * {
+    margin-top: 0.75rem;
+  }
+  .article strong {
+    @apply font-medium text-white;
+  }
+  .article ul,
+  .article ol {
+    padding-left: 1.25rem;
+  }
+  .article ul {
+    list-style: disc;
+  }
+  .article ol {
+    list-style: decimal;
+  }
+  .article li + li {
+    margin-top: 0.5rem;
+  }
+  .article li::marker {
+    color: #8a909a;
+  }
+  .article a:not(.btn) {
+    @apply font-medium text-glow underline decoration-glow/30 underline-offset-4;
+  }
+  .article table {
+    @apply w-full border-collapse text-[15px] leading-normal;
+  }
+  .article th {
+    @apply border-b border-line-strong py-2.5 pr-4 text-left align-bottom font-medium text-white;
+  }
+  .article td {
+    @apply border-b border-line py-2.5 pr-4 align-top;
+  }
+  .article .table-wrap {
+    overflow-x: auto;
+  }
+  .article .note {
+    @apply rounded-2xl border border-line-strong bg-panel px-5 py-4 text-[16px];
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .article a:not(.btn):hover {
+      @apply decoration-glow;
+    }
   }
 
-  .lime-glow-strong {
-    box-shadow: 0 0 30px rgba(205, 255, 0, 0.4), 0 0 80px rgba(205, 255, 0, 0.2);
+  /* Text inside decorative device drawings comes from CSS, so it is not read as page copy
+     by crawlers (the drawings carry an aria-label describing them instead). */
+  .mock-clock::before {
+    content: '22:14';
+  }
+  .mock-apps-running::before {
+    content: 'Apps still running';
+  }
+  .mock-elapsed::before {
+    content: '12:48';
+  }
+  .mock-total::before {
+    content: 'of 30:00';
+  }
+  .mock-pause::before {
+    content: 'Pause';
+  }
+  .mock-stop::before {
+    content: 'Stop';
   }
 
-  .glass-card {
-    background: rgba(26, 26, 26, 0.6);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(205, 255, 0, 0.1);
+  /* The soft light behind a drawn screen. A radial gradient fades on its own: no blur filter. */
+  .screen-glow {
+    background: radial-gradient(closest-side, rgba(207, 227, 255, 0.24), rgba(207, 227, 255, 0));
+    pointer-events: none;
   }
 
-  .glass-card-hover {
-    transition: all 0.3s ease;
+  /* Mobile menu: fades and drops in from under the header when it opens. Closing is instant. */
+  .menu-panel {
+    transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out);
+    transform-origin: top center;
   }
-
-  .glass-card-hover:hover {
-    border-color: rgba(205, 255, 0, 0.4);
-    box-shadow: 0 0 30px rgba(205, 255, 0, 0.1);
-    transform: translateY(-2px);
-  }
-
-  .gradient-lime {
-    background: linear-gradient(135deg, #CDFF00 0%, rgba(205, 255, 0, 0.6) 100%);
-  }
-
-  .text-gradient-lime {
-    background: linear-gradient(135deg, #CDFF00 0%, #FFFFFF 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+  @starting-style {
+    .menu-panel {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
   }
 }
 
-@layer utilities {
-  .animation-delay-100 {
-    animation-delay: 100ms;
+@media (prefers-reduced-motion: reduce) {
+  .btn:active {
+    transform: none;
   }
-  .animation-delay-200 {
-    animation-delay: 200ms;
-  }
-  .animation-delay-300 {
-    animation-delay: 300ms;
-  }
-  .animation-delay-400 {
-    animation-delay: 400ms;
-  }
-  .animation-delay-500 {
-    animation-delay: 500ms;
-  }
-  .animation-delay-600 {
-    animation-delay: 600ms;
+  .menu-panel {
+    transition: opacity 150ms ease;
   }
 }

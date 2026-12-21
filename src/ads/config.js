@@ -7,7 +7,7 @@ export const ADSENSE_CLIENT = 'ca-pub-6891924929536489';
 export const AD_SLOTS = {
   fixBelowContent: '6877815134', // /fix, below "How It Works"
   homeMid: '6692489013', // home, between the "What is OLED Burn-in?" and tools sections
-  learnArticle: '1805838898', // /learn, between articles (used twice)
+  learnArticle: '1805838898', // /learn, between articles (used twice); also once in each /guides/<slug> article
   faqEnd: '9492757220', // /faq, after the question list
 };
 

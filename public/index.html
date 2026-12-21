@@ -3,8 +3,9 @@
   <head>
     <meta charset="utf-8" />
     <link rel="icon" href="%PUBLIC_URL%/app_icon.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#CDFF00" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="color-scheme" content="dark" />
     <!-- Google AdSense: site ownership tag, then the ad + consent loader (ad units: src/components/AdSlot.js).
          The loader runs only on the live site, so localhost and Vercel previews never request ads. -->
     <meta name="google-adsense-account" content="ca-pub-6891924929536489" />
@@ -19,11 +20,11 @@
     </script>
     <meta
       name="description"
-      content="Free OLED burn-in fix tool, scanner, and comprehensive guide. Understand, prevent, and fix OLED burn-in with our online pixel refresh tool and Android app."
+      content="Free browser tools to check an OLED screen for burn-in and fade temporary image retention, plus practical guides to preventing burn-in on phones, TVs and monitors."
     />
     <meta
       name="keywords"
-      content="OLED burn-in, fix OLED burn-in, prevent screen burn-in, AMOLED burn-in, pixel refresh tool, burn-in fix tool, screen burn fix, OLED burn-in repair, screen retention fix, OLED screen care, burn-in prevention, Android burn-in app"
+      content="OLED burn-in, image retention, prevent screen burn-in, AMOLED burn-in, burn-in test, pixel refresh tool, OLED screen care, burn-in prevention, OLED TV burn-in, OLED monitor burn-in"
     />
     <meta name="author" content="OLED Burn Care" />
     <meta name="robots" content="index, follow" />
@@ -35,11 +36,11 @@
     <meta property="og:site_name" content="OLED Burn Care" />
     <meta
       property="og:title"
-      content="OLED Burn Care — Free Fix Tool, Scanner & Guide"
+      content="OLED Burn Care — Free Burn-in Scanner, Pixel Refresh & Guides"
     />
     <meta
       property="og:description"
-      content="Free online pixel refresh tool to fix OLED burn-in. Learn what causes screen burn, how to prevent it, and scan your display for damage."
+      content="Free browser tools to check an OLED screen for burn-in and fade temporary image retention, plus practical guides to preventing burn-in."
     />
     <meta property="og:image" content="%PUBLIC_URL%/app_icon.png" />
     <meta property="og:image:width" content="512" />
@@ -50,11 +51,11 @@
     <meta property="twitter:url" content="https://www.oledburncare.com/" />
     <meta
       property="twitter:title"
-      content="OLED Burn Care — Free Fix Tool, Scanner & Guide"
+      content="OLED Burn Care — Free Burn-in Scanner, Pixel Refresh & Guides"
     />
     <meta
       property="twitter:description"
-      content="Free online pixel refresh tool to fix OLED burn-in. Learn causes, prevention tips, and scan your display."
+      content="Free browser tools to check an OLED screen for burn-in and fade temporary image retention, plus practical guides to preventing burn-in."
     />
     <meta property="twitter:image" content="%PUBLIC_URL%/app_icon.png" />
 
@@ -66,7 +67,7 @@
       "name": "OLED Burn Care",
       "url": "https://www.oledburncare.com",
       "logo": "https://www.oledburncare.com/app_icon.png",
-      "description": "Free tools and guides to help you understand, prevent, and fix OLED burn-in on any device.",
+      "description": "Free tools and guides to help you check for, understand and prevent OLED burn-in on any device.",
       "contactPoint": {
         "@type": "ContactPoint",
         "email": "alimakhloufj.apps@gmail.com",
@@ -83,7 +84,7 @@
       "@type": "WebSite",
       "name": "OLED Burn Care",
       "url": "https://www.oledburncare.com",
-      "description": "Free OLED burn-in fix tool, scanner, and comprehensive guide. Understand, prevent, and fix screen burn-in.",
+      "description": "Free OLED burn-in scanner, pixel refresh tool and practical guides to understanding and preventing screen burn-in.",
       "publisher": {
         "@type": "Organization",
         "name": "OLED Burn Care"
@@ -97,7 +98,7 @@
       "name": "OLED Burn Care",
       "operatingSystem": "Android",
       "applicationCategory": "UtilitiesApplication",
-      "description": "Detect, prevent, and fix OLED burn-in on your Android device with Scan, Prevention, Fix, and Screen Off modes.",
+      "description": "Check for and prevent OLED burn-in on your Android device with Scan, Prevention, Fix, and Screen Off modes.",
       "offers": {
         "@type": "Offer",
         "price": "0",
@@ -107,28 +108,30 @@
     }
     </script>
 
-    <!-- Google Fonts: JetBrains Mono + Outfit -->
+    <!-- Google Fonts: Onest -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
 
     <link rel="apple-touch-icon" href="%PUBLIC_URL%/app_icon.png" />
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
 
-    <title>OLED Burn Care — Free Fix Tool, Scanner & Guide</title>
+    <title>OLED Burn Care — Free Burn-in Scanner, Pixel Refresh & Guides</title>
   </head>
   <body>
     <noscript>
-      <h1>OLED Burn Care — Fix & Prevent OLED Burn-In</h1>
-      <p>Free online pixel refresh tool and comprehensive guide to OLED screen burn-in. Understand what causes burn-in, how to prevent it, and fix it with our free tools. Includes a burn-in scanner, pixel refresh fix tool, and educational guides for OLED and AMOLED displays.</p>
+      <h1>OLED Burn Care — Check, Understand & Prevent OLED Burn-in</h1>
+      <p>Free browser tools to check an OLED screen for burn-in and help temporary image retention fade, plus practical guides to what actually helps with burn-in and how to prevent it on phones, TVs and monitors.</p>
       <ul>
-        <li><a href="https://www.oledburncare.com/fix">Free OLED Burn-in Fix Tool</a></li>
         <li><a href="https://www.oledburncare.com/scan">Free OLED Burn-in Scanner</a></li>
+        <li><a href="https://www.oledburncare.com/fix">Pixel Refresh for Image Retention</a></li>
+        <li><a href="https://www.oledburncare.com/guides">OLED Burn-in Guides</a></li>
         <li><a href="https://www.oledburncare.com/learn">What Is OLED Burn-in? Causes & Prevention</a></li>
         <li><a href="https://www.oledburncare.com/faq">OLED Burn-in FAQ</a></li>
+        <li><a href="https://www.oledburncare.com/about">About</a></li>
         <li><a href="https://www.oledburncare.com/contact">Contact Us</a></li>
       </ul>
     </noscript>

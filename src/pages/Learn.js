@@ -1,34 +1,34 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Monitor, Sun, AlertTriangle, Shield, CheckCircle, X, Zap } from 'lucide-react';
-import ScrollReveal from '../components/ScrollReveal';
+import { ChevronRight } from 'lucide-react';
 import PlayStoreButton from '../components/PlayStoreButton';
+import { GUIDES } from '../guides';
 import AdSlot from '../components/AdSlot';
 import { AD_SLOTS } from '../ads/config';
 
 const preventionTips = [
-  { title: 'Reduce Brightness', desc: 'Keep brightness below 50-60% when possible. Higher brightness accelerates pixel wear exponentially.' },
-  { title: 'Use Dark Mode', desc: 'OLED pixels are off when displaying black. Dark themes drastically reduce pixel usage across your display.' },
-  { title: 'Shorter Screen Timeout', desc: 'Set your screen timeout to 30 seconds or less. Every second the display is off saves pixel lifespan.' },
-  { title: 'Enable Auto-Brightness', desc: 'Auto-brightness adjusts to ambient light, preventing unnecessary brightness in dark environments.' },
-  { title: 'Change Wallpapers Regularly', desc: 'Rotate wallpapers with different colors and patterns. Avoid static wallpapers with bright, fixed elements.' },
-  { title: 'Use Pixel Shifting', desc: 'If your device offers pixel shifting or screen shift, enable it. Small periodic movements prevent static image retention.' },
-  { title: 'Hide Navigation Bar', desc: 'Use gesture navigation instead of on-screen buttons. The nav bar is a common burn-in culprit.' },
-  { title: 'Take Breaks', desc: 'Give your display periodic rest. Long gaming or video sessions concentrate wear on specific pixel areas.' },
+  { title: 'Reduce brightness', desc: 'Keep brightness below 50-60% when possible. Higher brightness speeds up pixel wear.' },
+  { title: 'Use dark mode', desc: 'OLED pixels are off when displaying black. Dark themes drastically reduce pixel usage across your display.' },
+  { title: 'Shorter screen timeout', desc: 'Set your screen timeout to 30 seconds or less. Every second the display is off saves pixel lifespan.' },
+  { title: 'Enable auto-brightness', desc: 'Auto-brightness adjusts to ambient light, preventing unnecessary brightness in dark environments.' },
+  { title: 'Change wallpapers regularly', desc: 'Rotate wallpapers with different colors and patterns. Avoid static wallpapers with bright, fixed elements.' },
+  { title: 'Use pixel shifting', desc: 'If your device offers pixel shifting or screen shift, enable it. Small periodic movements prevent static image retention.' },
+  { title: 'Hide navigation bar', desc: 'Use gesture navigation instead of on-screen buttons. The nav bar is a common burn-in culprit.' },
+  { title: 'Take breaks', desc: 'Give your display periodic rest. Long gaming or video sessions concentrate wear on specific pixel areas.' },
 ];
 
 const myths = [
   {
-    myth: 'Burn-in is permanent and cannot be fixed.',
-    fact: 'Mild burn-in and image retention can often be reduced or eliminated with pixel refresh techniques. Only severe, long-standing burn-in may be permanent.',
+    myth: 'A pixel refresh video or app can repair burn-in.',
+    fact: 'Burn-in is permanent wear in the pixels themselves. Flashing colors can help temporary image retention fade, but against burn-in they can only age the rest of the screen to match. TVs and monitors have built-in compensation cycles that correct for wear properly.',
   },
   {
     myth: 'OLED screens will always burn in eventually.',
-    fact: 'Modern OLED panels have significantly improved lifespans. With proper care and prevention, most users will never notice noticeable burn-in during the device\'s typical lifespan.',
+    fact: 'Burn-in comes from the same bright element in the same place for very long periods. With varied content, sensible brightness and a few settings changes, many OLED screens never show it in normal use.',
   },
   {
     myth: 'Burn-in and image retention are the same thing.',
-    fact: 'Image retention is temporary — a faint ghost that fades quickly. Burn-in is permanent uneven pixel wear. The Fix Tool can help with both.',
+    fact: 'Image retention is temporary — a faint ghost that fades with normal use. Burn-in is permanent uneven pixel wear. Telling them apart takes a day or two of normal use.',
   },
   {
     myth: 'Only cheap OLED screens get burn-in.',
@@ -36,240 +36,230 @@ const myths = [
   },
   {
     myth: 'Leaving the screen on all night will fix burn-in.',
-    fact: 'Leaving your screen on static content will likely worsen burn-in. Pixel refresh tools need to actively cycle colors — not display static images.',
+    fact: 'Leaving your screen on static content makes burn-in worse, not better. Turning the screen off, or leaving a TV in standby so its compensation cycle can run, is what helps.',
   },
 ];
 
+const causes = [
+  { title: 'Status bars & navigation', desc: 'The always-visible top and bottom of your screen display the same icons, time, and buttons for thousands of hours. These are the #1 cause of visible burn-in on smartphones.' },
+  { title: 'Gaming HUDs', desc: 'Heads-up displays with health bars, minimaps, and scores remain in fixed positions during gaming sessions, creating concentrated pixel wear in those areas.' },
+  { title: 'Always-on display', desc: 'While modern AOD implementations shift the content slightly, older or static implementations can cause burn-in where the clock and icons persist.' },
+  { title: 'High brightness usage', desc: 'Running at maximum brightness forces pixels to emit more light, accelerating their degradation. This is especially impactful combined with static content.' },
+  { title: 'Extended viewing sessions', desc: 'Binge-watching shows or long work sessions with the same app mean the same pixels are active for extended periods, creating uneven wear patterns.' },
+  { title: 'Keyboard areas', desc: 'The keyboard region of your screen is illuminated far more than the content area during typing, potentially creating a faint burn-in line at the keyboard\'s top edge.' },
+];
+
+const H2 = ({ children }) => (
+  <h2 className="text-[28px] font-semibold leading-tight tracking-heading sm:text-[36px]">{children}</h2>
+);
+
 const Learn = () => (
-  <main className="bg-void">
-    <section className="pt-28 pb-16 px-4">
-      <div className="max-w-4xl mx-auto">
-        <ScrollReveal>
-          <p className="text-lime font-mono text-sm uppercase tracking-widest mb-2">
-            &gt; Knowledge base
-          </p>
-          <h1 className="text-3xl sm:text-5xl font-bold font-mono mb-6">
-            Understanding OLED <span className="text-lime">Burn-in</span>
-          </h1>
-          <p className="text-muted text-lg leading-relaxed max-w-2xl">
-            Everything you need to know about how OLED burn-in happens, how to tell if you have it, and what you can do about it.
-          </p>
-        </ScrollReveal>
+  <main>
+    <header className="mx-auto max-w-prose px-5 pt-16 sm:px-7">
+      <h1 className="text-[40px] font-semibold leading-[1.04] tracking-display sm:text-[60px]">
+        Understanding OLED burn-in
+      </h1>
+      <p className="mt-5 text-lg text-dim sm:text-[19px]">
+        Everything you need to know about how OLED burn-in happens, how to tell if you have it, and what you can do
+        about it.
+      </p>
+      <nav aria-label="On this page" className="mt-8 flex flex-wrap gap-2">
+        {[
+          ['#what-is-burnin', 'What it is'],
+          ['#causes', 'Causes'],
+          ['#prevention', 'Prevention'],
+          ['#myths', 'Myths'],
+          ['#repair', 'Repair'],
+          ['#guides', 'Guides'],
+        ].map(([href, label]) => (
+          <a
+            key={href}
+            href={href}
+            className="rounded-full border border-line-strong px-4 py-1.5 text-sm text-dim transition-colors duration-150 hover:border-dim hover:text-white"
+          >
+            {label}
+          </a>
+        ))}
+      </nav>
+    </header>
+
+    <article id="what-is-burnin" className="mx-auto max-w-prose scroll-mt-24 px-5 pt-24 sm:px-7">
+      <H2>What is OLED burn-in?</H2>
+      <div className="mt-6 space-y-5 text-[17px] leading-[1.7] text-dim">
+        <p>
+          OLED (Organic Light-Emitting Diode) displays create images using millions of individual pixels, each producing
+          its own light. Unlike LCD panels that use a single backlight, OLED pixels age independently — and that&apos;s
+          where burn-in comes from.
+        </p>
+        <p>
+          When certain pixels are used more intensely or more frequently than others (like the always-visible status bar,
+          navigation buttons, or a game HUD), they degrade unevenly. The result is a faint but persistent &quot;ghost&quot;
+          image that&apos;s visible even when viewing other content.
+        </p>
+        <p>
+          Think of it like a path worn into grass — the more you walk the same route, the more visible the path becomes.
+          Burn-in is the visible trail left by repeated pixel usage patterns.
+        </p>
+      </div>
+
+      <div className="mt-10 rounded-[20px] border border-line bg-panel p-6 sm:p-8">
+        <h3 className="text-lg font-semibold">Burn-in vs. image retention</h3>
+        <p className="mt-3 text-dim">
+          <strong className="font-medium text-white">Image retention</strong> is temporary — a faint ghost that fades
+          within minutes or hours. It happens when pixels briefly &quot;remember&quot; a previous image.{' '}
+          <strong className="font-medium text-white">Burn-in</strong> is permanent — uneven pixel wear that persists
+          regardless of what&apos;s displayed. Retention fades with normal use, and a short pixel refresh session can speed
+          it up. Burn-in does not fade: it can only be compensated for by the display or hidden by a new panel.{' '}
+          <Link to="/guides/burn-in-vs-image-retention" className="link">
+            How to tell which one you have
+          </Link>
+        </p>
+      </div>
+
+      <div className="mt-4 rounded-[20px] border border-line bg-panel p-6 sm:p-8">
+        <h3 className="text-lg font-semibold">OLED vs AMOLED</h3>
+        <p className="mt-3 text-dim">
+          Whether your device uses <strong className="font-medium text-white">OLED</strong> or{' '}
+          <strong className="font-medium text-white">AMOLED</strong> (Active-Matrix OLED) technology, both are susceptible
+          to burn-in. AMOLED adds a thin-film transistor backplane for faster response and lower power, but it doesn&apos;t
+          prevent pixel aging. If you have either type of display, the same prevention and fix techniques apply — and our
+          tools work for both.
+        </p>
+      </div>
+    </article>
+
+    <AdSlot slot={AD_SLOTS.learnArticle} className="mx-auto max-w-prose px-5 pt-16 sm:px-7" />
+
+    <article id="causes" className="mx-auto max-w-prose scroll-mt-24 px-5 pt-24 sm:px-7">
+      <H2>What causes OLED burn-in?</H2>
+      <dl className="mt-8 border-t border-line">
+        {causes.map((item) => (
+          <div key={item.title} className="grid gap-1 border-b border-line py-5 sm:grid-cols-[200px_1fr] sm:gap-8">
+            <dt className="font-medium text-white">{item.title}</dt>
+            <dd className="text-[15px] text-dim">{item.desc}</dd>
+          </div>
+        ))}
+      </dl>
+    </article>
+
+    <article id="prevention" className="mx-auto max-w-prose scroll-mt-24 px-5 pt-24 sm:px-7">
+      <H2>Prevention tips</H2>
+      <p className="mt-4 text-[17px] text-dim">
+        The best burn-in treatment is prevention. These habits will significantly extend your display&apos;s lifespan:
+      </p>
+      <dl className="mt-8 grid gap-x-10 gap-y-7 border-t border-line pt-8 sm:grid-cols-2">
+        {preventionTips.map((tip) => (
+          <div key={tip.title}>
+            <dt className="font-medium text-white">{tip.title}</dt>
+            <dd className="mt-1.5 text-[15px] text-dim">{tip.desc}</dd>
+          </div>
+        ))}
+      </dl>
+    </article>
+
+    <AdSlot slot={AD_SLOTS.learnArticle} className="mx-auto max-w-prose px-5 pt-16 sm:px-7" />
+
+    <section id="myths" aria-labelledby="myths-title" className="mx-auto max-w-prose scroll-mt-24 px-5 pt-24 sm:px-7">
+      <h2 id="myths-title" className="text-[28px] font-semibold leading-tight tracking-heading sm:text-[36px]">
+        Myths vs. facts
+      </h2>
+      <div className="mt-8 border-t border-line">
+        {myths.map(({ myth, fact }) => (
+          <div key={myth} className="border-b border-line py-6">
+            <p className="text-[17px] font-medium text-white">
+              <span className="mr-2 text-faint">Myth:</span>
+              {myth}
+            </p>
+            <p className="mt-2 text-[15px] text-dim">
+              <span className="mr-2 font-medium text-glow">Fact:</span>
+              {fact}
+            </p>
+          </div>
+        ))}
       </div>
     </section>
 
-    <article id="what-is-burnin" className="py-16 px-4 bg-surface">
-      <div className="max-w-4xl mx-auto">
-        <ScrollReveal>
-          <h2 className="text-2xl sm:text-3xl font-bold font-mono mb-8 flex items-center gap-3">
-            <Monitor className="w-8 h-8 text-lime" />
-            What Is OLED Burn-in?
+    <section aria-labelledby="action-title" className="mx-auto max-w-page px-5 pt-24 sm:px-7">
+      <div className="rounded-3xl border border-line bg-panel px-7 py-12 sm:p-14">
+        <div className="mx-auto max-w-[620px] text-center">
+          <h2 id="action-title" className="text-[28px] font-semibold leading-tight tracking-heading sm:text-[38px]">
+            Take action with OLED Burn Care
           </h2>
-        </ScrollReveal>
-        <ScrollReveal delay={100}>
-          <div className="glass-card rounded-xl p-8 mb-8">
-            <p className="text-muted leading-relaxed mb-4">
-              OLED (Organic Light-Emitting Diode) displays create images using millions of individual pixels, each producing its own light. Unlike LCD panels that use a single backlight, OLED pixels age independently — and that&apos;s where burn-in comes from.
-            </p>
-            <p className="text-muted leading-relaxed mb-4">
-              When certain pixels are used more intensely or more frequently than others (like the always-visible status bar, navigation buttons, or a game HUD), they degrade unevenly. The result is a faint but persistent &quot;ghost&quot; image that&apos;s visible even when viewing other content.
-            </p>
-            <p className="text-muted leading-relaxed">
-              Think of it like a path worn into grass — the more you walk the same route, the more visible the path becomes. Burn-in is the visible trail left by repeated pixel usage patterns.
-            </p>
-          </div>
-        </ScrollReveal>
-
-        <ScrollReveal delay={200}>
-          <div className="glass-card rounded-xl p-6 border-lime/30 mb-8">
-            <h3 className="font-mono font-semibold text-lime mb-3 flex items-center gap-2">
-              <AlertTriangle className="w-5 h-5" />
-              Burn-in vs. Image Retention
-            </h3>
-            <p className="text-muted leading-relaxed">
-              <strong className="text-white">Image retention</strong> is temporary — a faint ghost that fades within minutes or hours. It happens when pixels briefly &quot;remember&quot; a previous image. <strong className="text-white">Burn-in</strong> is permanent — uneven pixel wear that persists regardless of what&apos;s displayed. Both can be improved with pixel refresh techniques, but burn-in takes longer to address.
-            </p>
-          </div>
-        </ScrollReveal>
-
-        <ScrollReveal delay={250}>
-          <div className="glass-card rounded-xl p-6">
-            <h3 className="font-mono font-semibold text-white mb-3 flex items-center gap-2">
-              <Zap className="w-5 h-5 text-lime" />
-              OLED vs AMOLED
-            </h3>
-            <p className="text-muted leading-relaxed">
-              Whether your device uses <strong className="text-white">OLED</strong> or <strong className="text-white">AMOLED</strong> (Active-Matrix OLED) technology, both are susceptible to burn-in. AMOLED adds a thin-film transistor backplane for faster response and lower power, but it doesn&apos;t prevent pixel aging. If you have either type of display, the same prevention and fix techniques apply — and our tools work for both.
-            </p>
-          </div>
-</ScrollReveal>
-       </div>
-     </article>
-
-     <AdSlot slot={AD_SLOTS.learnArticle} className="max-w-4xl mx-auto px-4" />
-
-     <article id="causes" className="py-16 px-4">
-      <div className="max-w-4xl mx-auto">
-        <ScrollReveal>
-          <h2 className="text-2xl sm:text-3xl font-bold font-mono mb-8 flex items-center gap-3">
-            <Sun className="w-8 h-8 text-lime" />
-            What Causes OLED Burn-in?
-          </h2>
-        </ScrollReveal>
-        <div className="space-y-4">
-          {[
-            { title: 'Status Bars & Navigation', desc: 'The always-visible top and bottom of your screen display the same icons, time, and buttons for thousands of hours. These are the #1 cause of visible burn-in on smartphones.' },
-            { title: 'Gaming HUDs', desc: 'Heads-up displays with health bars, minimaps, and scores remain in fixed positions during gaming sessions, creating concentrated pixel wear in those areas.' },
-            { title: 'Always-On Display', desc: 'While modern AOD implementations shift the content slightly, older or static implementations can cause burn-in where the clock and icons persist.' },
-            { title: 'High Brightness Usage', desc: 'Running at maximum brightness forces pixels to emit more light, accelerating their degradation. This is especially impactful combined with static content.' },
-            { title: 'Extended Viewing Sessions', desc: 'Binge-watching shows or long work sessions with the same app mean the same pixels are active for extended periods, creating uneven wear patterns.' },
-            { title: 'Keyboard Areas', desc: 'The keyboard region of your screen is illuminated far more than the content area during typing, potentially creating a faint burn-in line at the keyboard\'s top edge.' },
-          ].map((item, i) => (
-            <ScrollReveal key={item.title} delay={i * 50}>
-              <div className="glass-card glass-card-hover rounded-xl p-5 flex gap-4">
-                <div className="bg-lime/10 w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0">
-                  <span className="text-lime font-mono font-bold text-sm">{String(i + 1).padStart(2, '0')}</span>
-                </div>
-                <div>
-                  <h3 className="text-white font-mono font-semibold mb-1">{item.title}</h3>
-                  <p className="text-muted text-sm leading-relaxed">{item.desc}</p>
-                </div>
-              </div>
-            </ScrollReveal>
-          ))}
-</div>
-       </div>
-     </article>
-
-     <article id="prevention" className="py-16 px-4 bg-surface">
-      <div className="max-w-4xl mx-auto">
-        <ScrollReveal>
-          <h2 className="text-2xl sm:text-3xl font-bold font-mono mb-8 flex items-center gap-3">
-            <Shield className="w-8 h-8 text-lime" />
-            Prevention Tips
-          </h2>
-          <p className="text-muted mb-8 leading-relaxed">
-            The best burn-in treatment is prevention. These habits will significantly extend your display&apos;s lifespan:
+          <p className="mt-4 text-dim">
+            Our free web tools help you check your screen for burn-in and fade temporary image retention, right in your
+            browser. To protect an Android phone day to day, the app adds:
           </p>
-        </ScrollReveal>
-        <div className="grid sm:grid-cols-2 gap-4">
-          {preventionTips.map((tip, i) => (
-            <ScrollReveal key={tip.title} delay={i * 50}>
-              <div className="glass-card glass-card-hover rounded-xl p-5">
-                <h3 className="text-white font-mono font-semibold text-sm mb-2 flex items-center gap-2">
-                  <CheckCircle className="w-4 h-4 text-lime flex-shrink-0" />
-                  {tip.title}
-                </h3>
-                <p className="text-muted text-sm leading-relaxed">{tip.desc}</p>
-              </div>
-            </ScrollReveal>
-))}
-         </div>
-       </div>
-     </article>
-
-     <AdSlot slot={AD_SLOTS.learnArticle} className="max-w-4xl mx-auto px-4" />
-
-     <section className="py-16 px-4">
-      <div className="max-w-4xl mx-auto">
-        <ScrollReveal>
-          <h2 className="text-2xl sm:text-3xl font-bold font-mono mb-8 flex items-center gap-3">
-            <X className="w-8 h-8 text-lime" />
-            Myths vs. Facts
-          </h2>
-        </ScrollReveal>
-        <div className="space-y-4">
-          {myths.map(({ myth, fact }, i) => (
-            <ScrollReveal key={i} delay={i * 50}>
-              <div className="glass-card rounded-xl overflow-hidden">
-                <div className="bg-red-500/10 border-b border-red-500/20 p-5">
-                  <p className="text-sm font-semibold text-red-400 flex items-start gap-2">
-                    <X className="w-4 h-4 mt-0.5 flex-shrink-0" />
-                    <span>Myth: {myth}</span>
-                  </p>
-                </div>
-                <div className="p-5">
-                  <p className="text-sm text-muted leading-relaxed">
-                    <strong className="text-lime">Fact:</strong> {fact}
-                  </p>
-                </div>
-              </div>
-            </ScrollReveal>
+        </div>
+        <dl className="mx-auto mt-10 grid max-w-[620px] gap-x-10 gap-y-4 sm:grid-cols-2">
+          {[
+            ['Scan Mode', 'detect burn-in'],
+            ['Fix Mode', 'pixel refresh'],
+            ['Prevention Mode', 'custom overlays'],
+            ['Screen Off Mode', 'anti-drift'],
+          ].map(([name, what]) => (
+            <div key={name} className="flex items-baseline justify-between gap-4 border-b border-line pb-3">
+              <dt className="font-medium text-white">{name}</dt>
+              <dd className="text-sm text-dim">{what}</dd>
+            </div>
           ))}
+        </dl>
+        <div className="mt-10 flex flex-wrap justify-center gap-3">
+          <PlayStoreButton />
+          <Link to="/scan" className="btn btn-secondary">
+            Try the free tools
+          </Link>
         </div>
       </div>
     </section>
 
-    <section className="py-16 px-4 bg-surface">
-      <div className="max-w-4xl mx-auto">
-        <ScrollReveal>
-          <div className="glass-card rounded-2xl p-8 sm:p-10 text-center border-lime/20 lime-glow">
-            <div className="bg-void/50 rounded-xl p-4 inline-block mb-6">
-              <Zap className="w-10 h-10 text-lime" />
-            </div>
-            <h2 className="text-2xl sm:text-3xl font-bold font-mono mb-4">
-              Take Action with <span className="text-lime">OLED Burn Care</span>
-            </h2>
-            <p className="text-muted max-w-2xl mx-auto mb-6 leading-relaxed text-left sm:text-center">
-              Our free web tools help you diagnose and fix burn-in right in your browser. But for complete protection, the full Android app gives you everything:
-            </p>
-            <div className="grid sm:grid-cols-2 gap-3 max-w-lg mx-auto mb-8 text-left">
-              <div className="flex items-center gap-2 text-muted text-sm">
-                <CheckCircle className="w-4 h-4 text-lime flex-shrink-0" />
-                <span><strong className="text-white">Scan Mode</strong> — detect burn-in</span>
-              </div>
-              <div className="flex items-center gap-2 text-muted text-sm">
-                <CheckCircle className="w-4 h-4 text-lime flex-shrink-0" />
-                <span><strong className="text-white">Fix Mode</strong> — refresh pixels</span>
-              </div>
-              <div className="flex items-center gap-2 text-muted text-sm">
-                <CheckCircle className="w-4 h-4 text-lime flex-shrink-0" />
-                <span><strong className="text-white">Prevention Mode</strong> — custom overlays</span>
-              </div>
-              <div className="flex items-center gap-2 text-muted text-sm">
-                <CheckCircle className="w-4 h-4 text-lime flex-shrink-0" />
-                <span><strong className="text-white">Screen Off Mode</strong> — anti-drift</span>
-              </div>
-            </div>
-            <div className="flex flex-wrap gap-4 justify-center">
-              <Link
-                to="/fix"
-                className="inline-flex items-center gap-2 bg-surface text-white px-6 py-3 rounded-lg font-bold border border-border hover:border-lime/50 transition-all"
-              >
-                Try Free Tools
-              </Link>
-              <PlayStoreButton size="default" />
-            </div>
-          </div>
-        </ScrollReveal>
-      </div>
+    <section id="repair" aria-labelledby="repair-title" className="mx-auto max-w-prose scroll-mt-24 px-5 pt-24 sm:px-7">
+      <h2 id="repair-title" className="text-[28px] font-semibold leading-tight tracking-heading sm:text-[36px]">
+        When burn-in won&apos;t go away
+      </h2>
+      <p className="mt-5 text-[17px] text-dim">
+        If a ghost image is still visible after a few days of normal use, it is burn-in rather than image retention, and
+        no app or video will remove it. The realistic options are:
+      </p>
+      <ul className="mt-6 space-y-3 text-[17px] text-dim">
+        {[
+          'On a TV or monitor, run the manufacturer’s long refresh cycle once. It measures the panel and compensates for wear, but it is not routine maintenance.',
+          'Check the warranty and your consumer rights. Some brands cover burn-in, especially on recent OLED monitors.',
+          'Replace the panel, through the manufacturer or an authorized repairer. It is the only complete fix.',
+        ].map((line) => (
+          <li key={line} className="flex gap-3">
+            <span aria-hidden="true" className="mt-[11px] h-1.5 w-1.5 flex-none rounded-full bg-glow" />
+            {line}
+          </li>
+        ))}
+      </ul>
+      <p className="mt-8 text-[17px] text-dim">
+        Each option, and what it costs, is covered in{' '}
+        <Link to="/guides/can-oled-burn-in-be-fixed" className="link">
+          Can OLED burn-in be fixed?
+        </Link>
+      </p>
     </section>
 
-    <section className="py-16 px-4">
-      <div className="max-w-4xl mx-auto">
-        <ScrollReveal>
-          <div className="glass-card rounded-2xl p-8 sm:p-10">
-            <h2 className="text-2xl sm:text-3xl font-bold font-mono mb-4">
-              When to Seek <span className="text-lime">Professional Repair</span>
-            </h2>
-            <div className="text-muted max-w-2xl mb-6 text-left space-y-3 leading-relaxed">
-              <p>If you&apos;ve tried pixel refresh techniques and the burn-in remains clearly visible during normal use, it may be time to consider professional options:</p>
-              <ul className="space-y-2 ml-4">
-                <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-lime mt-1 flex-shrink-0" /> <span>Some manufacturers offer warranty replacement for severe burn-in within the first year</span></li>
-                <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-lime mt-1 flex-shrink-0" /> <span>Professional display calibration services can sometimes reduce visible effects</span></li>
-                <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-lime mt-1 flex-shrink-0" /> <span>Panel replacement is the only guaranteed fix for deep, permanent burn-in</span></li>
-              </ul>
-              <p className="text-lime font-mono font-semibold mt-4">&gt; Try our free Fix Tool first — many mild cases respond well to pixel refresh cycles.</p>
-            </div>
+    <section id="guides" aria-labelledby="guides-title" className="mx-auto max-w-prose scroll-mt-24 px-5 pt-24 sm:px-7">
+      <h2 id="guides-title" className="text-[28px] font-semibold leading-tight tracking-heading sm:text-[36px]">
+        In-depth guides
+      </h2>
+      <ul className="mt-8 border-t border-line">
+        {GUIDES.map((g) => (
+          <li key={g.slug}>
             <Link
-              to="/fix"
-              className="inline-flex items-center gap-2 bg-lime text-void px-8 py-4 rounded-lg font-bold text-lg hover:bg-lime-hover transition-all hover:scale-105 animate-pulse-glow"
+              to={`/guides/${g.slug}`}
+              className="flex items-center justify-between gap-5 border-b border-line py-5 transition-colors duration-150 hover:bg-panel sm:px-3"
             >
-              Try Fix Tool
+              <span>
+                <span className="block text-[17px] font-medium text-white">{g.title}</span>
+                <span className="mt-1 block text-[15px] text-dim">{g.summary}</span>
+              </span>
+              <ChevronRight aria-hidden="true" className="h-4 w-4 flex-none text-faint" />
             </Link>
-          </div>
-        </ScrollReveal>
-      </div>
+          </li>
+        ))}
+      </ul>
     </section>
   </main>
 );

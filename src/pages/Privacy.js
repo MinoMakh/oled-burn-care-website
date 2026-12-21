@@ -1,20 +1,15 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import ScrollReveal from '../components/ScrollReveal';
 
 const Privacy = () => (
-  <main className="bg-void min-h-screen pt-28 pb-20 px-4">
-    <div className="max-w-4xl mx-auto">
-      <ScrollReveal>
-        <h1 className="text-3xl sm:text-5xl font-bold font-mono mb-4">
-          Privacy <span className="text-lime">Policy</span>
-        </h1>
-        <p className="text-muted mb-8">Last updated: December 7, 2026</p>
-      </ScrollReveal>
+  <main className="mx-auto max-w-prose px-5 pt-16 sm:px-7">
+      <header>
+        <h1 className="text-[40px] font-semibold leading-[1.04] tracking-display sm:text-[60px]">Privacy Policy</h1>
+        <p className="mt-4 text-faint">Last updated: December 7, 2026</p>
+      </header>
 
-      <ScrollReveal delay={100}>
-        <article className="glass-card rounded-xl p-8">
-          <div className="text-muted leading-relaxed space-y-6">
+        <article className="mt-12 border-t border-line pt-10">
+          <div className="space-y-5 text-[16px] leading-[1.7] text-dim">
             <p>
               This Privacy Policy describes Our policies and procedures on the collection, use and disclosure of Your information when You use the Service and tells You about Your privacy rights and how the law protects You.
             </p>
@@ -22,16 +17,16 @@ const Privacy = () => (
               We use Your Personal data to provide and improve the Service. By using the Service, You agree to the collection and use of information in accordance with this Privacy Policy.
             </p>
 
-            <h2 className="text-2xl font-bold font-mono text-lime mt-8 mb-4">
+            <h2 className="pt-6 text-2xl font-semibold tracking-heading text-white">
               Interpretation and Definitions
             </h2>
 
-            <h3 className="text-xl font-semibold text-white mt-6 mb-3">Interpretation</h3>
+            <h3 className="pt-2 text-lg font-semibold text-white">Interpretation</h3>
             <p>
               The words whose initial letters are capitalized have meanings defined under the following conditions. The following definitions shall have the same meaning regardless of whether they appear in singular or in plural.
             </p>
 
-            <h3 className="text-xl font-semibold text-white mt-6 mb-3">Definitions</h3>
+            <h3 className="pt-2 text-lg font-semibold text-white">Definitions</h3>
             <p>For the purposes of this Privacy Policy:</p>
             <ul className="list-disc ml-6 space-y-2">
               <li><strong className="text-white">Account</strong> means a unique account created for You to access our Service or parts of our Service.</li>
@@ -49,14 +44,14 @@ const Privacy = () => (
               <li><strong className="text-white">You</strong> means the individual accessing or using the Service, or the company, or other legal entity on behalf of which such individual is accessing or using the Service, as applicable.</li>
             </ul>
 
-            <h2 className="text-2xl font-bold font-mono text-lime mt-8 mb-4">
+            <h2 className="pt-6 text-2xl font-semibold tracking-heading text-white">
               Collecting and Using Your Personal Data
             </h2>
 
-            <h3 className="text-xl font-semibold text-white mt-6 mb-3">Types of Data Collected</h3>
+            <h3 className="pt-2 text-lg font-semibold text-white">Types of Data Collected</h3>
 
-            <div className="bg-lime/10 border border-lime rounded-lg p-6">
-              <h4 className="text-lg font-semibold text-lime mb-3">App, Website and Ads</h4>
+            <div className="rounded-2xl border border-line-strong bg-panel p-6">
+              <h4 className="mb-3 text-lg font-semibold text-white">App, Website and Ads</h4>
               <p className="text-white">
                 <strong>Overlay configurations are stored locally on your device, and the website&apos;s Fix and Scan tools run entirely in your browser.</strong> The app and the website are free and supported by ads: Google AdMob in the app and Google AdSense on the website. Google and its advertising partners may process device and ad-related information (for example cookies or advertising identifiers, IP address, browser/app and device details, and ad interaction data) to deliver, measure and protect ads.
               </p>
@@ -69,13 +64,13 @@ const Privacy = () => (
               If you contact us by email or through the contact form, we receive the name, email address and message you send. The contact form is delivered to us by Formspree, a form-handling service. We use this information only to reply to you.
             </p>
 
-            <h3 className="text-xl font-semibold text-white mt-6 mb-3">Tracking Technologies and Cookies</h3>
+            <h3 className="pt-2 text-lg font-semibold text-white">Tracking Technologies and Cookies</h3>
             <p>
-              <strong className="text-lime">The app and the website use advertising technologies from Google and its certified ad partners.</strong> These technologies are used to serve ads, limit ad fraud, and measure ad performance, subject to applicable laws and your consent choices.
+              <strong className="text-white">The app and the website use advertising technologies from Google and its certified ad partners.</strong> These technologies are used to serve ads, limit ad fraud, and measure ad performance, subject to applicable laws and your consent choices.
             </p>
             <p>
               This website shows ads served by Google AdSense. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website or other websites. Google&apos;s use of advertising cookies enables it and its partners to serve ads to you based on your visit to this site and/or other sites on the Internet. You can learn how Google uses information from sites that use its services at{' '}
-              <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer" className="text-lime hover:text-lime-hover">
+              <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer" className="link">
                 policies.google.com/technologies/partner-sites
               </a>.
             </p>
@@ -86,19 +81,19 @@ const Privacy = () => (
               Apart from these advertising cookies, the website does not set its own tracking or analytics cookies.
             </p>
 
-            <h3 className="text-xl font-semibold text-white mt-6 mb-3">Your Advertising Choices</h3>
+            <h3 className="pt-2 text-lg font-semibold text-white">Your Advertising Choices</h3>
             <ul className="list-disc ml-6 space-y-2">
               <li>
                 You can opt out of personalised advertising from Google at{' '}
-                <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" className="text-lime hover:text-lime-hover">
+                <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" className="link">
                   Google Ads Settings
                 </a>
                 , and from other participating vendors at{' '}
-                <a href="https://optout.aboutads.info" target="_blank" rel="noopener noreferrer" className="text-lime hover:text-lime-hover">
+                <a href="https://optout.aboutads.info" target="_blank" rel="noopener noreferrer" className="link">
                   aboutads.info
                 </a>{' '}
                 or{' '}
-                <a href="https://www.youronlinechoices.eu" target="_blank" rel="noopener noreferrer" className="text-lime hover:text-lime-hover">
+                <a href="https://www.youronlinechoices.eu" target="_blank" rel="noopener noreferrer" className="link">
                   youronlinechoices.eu
                 </a>.
               </li>
@@ -116,42 +111,42 @@ const Privacy = () => (
               </li>
             </ul>
 
-            <h3 className="text-xl font-semibold text-white mt-6 mb-3">Use of Your Personal Data</h3>
-            <p className="text-lime font-semibold mb-4">
+            <h3 className="pt-2 text-lg font-semibold text-white">Use of Your Personal Data</h3>
+            <p className="font-medium text-white">
               We use data related to ad delivery, app operation and your messages to provide and improve the Service.
             </p>
             <p>
               This includes local app settings, ad-related processing by Google and its certified ad partners, and replying to messages you send us. For users in applicable regions, consent choices are handled through Google-certified consent tools in the app and on the website.
             </p>
 
-            <h3 className="text-xl font-semibold text-white mt-6 mb-3">Retention of Your Personal Data</h3>
+            <h3 className="pt-2 text-lg font-semibold text-white">Retention of Your Personal Data</h3>
             <p>
               Local settings remain on your device. We keep contact messages only as long as needed to handle your request. Ad-related data retention is managed by Google and its ad partners according to their policies and applicable law.
             </p>
 
-            <h3 className="text-xl font-semibold text-white mt-6 mb-3">Transfer of Your Personal Data</h3>
+            <h3 className="pt-2 text-lg font-semibold text-white">Transfer of Your Personal Data</h3>
             <p>
               Ad-related data may be processed and transferred by Google and its ad partners as required to deliver, secure, and measure ads.
             </p>
 
-            <h3 className="text-xl font-semibold text-white mt-6 mb-3">Delete Your Personal Data</h3>
+            <h3 className="pt-2 text-lg font-semibold text-white">Delete Your Personal Data</h3>
             <p>
               You can delete local app data by clearing app storage or uninstalling the app. On the website, you can clear cookies and site data in your browser and change your ad choices as described in &quot;Your Advertising Choices&quot;. In the app, use the in-app privacy options where available. To have a message you sent us deleted, email us.
             </p>
 
-            <h2 className="text-2xl font-bold font-mono text-lime mt-8 mb-4">
+            <h2 className="pt-6 text-2xl font-semibold tracking-heading text-white">
               Disclosure of Your Personal Data
             </h2>
-            <p className="text-lime font-semibold mb-4">
+            <p className="font-medium text-white">
               We do not sell your local overlay configurations or the messages you send us. Ad-related processing involves Google and its ad partners to deliver and measure ads.
             </p>
 
-            <h3 className="text-xl font-semibold text-white mt-6 mb-3">Security of Your Personal Data</h3>
+            <h3 className="pt-2 text-lg font-semibold text-white">Security of Your Personal Data</h3>
             <p>
               We apply reasonable measures to protect app functionality and local settings. Ad-related security and processing controls are handled by Google and its ad partners under their own policies and compliance frameworks.
             </p>
 
-            <h2 className="text-2xl font-bold font-mono text-lime mt-8 mb-4">
+            <h2 className="pt-6 text-2xl font-semibold tracking-heading text-white">
               Children&apos;s Privacy
             </h2>
             <p>
@@ -161,7 +156,7 @@ const Privacy = () => (
               If We need to rely on consent as a legal basis for processing Your information and Your country requires consent from a parent, We may require Your parent&apos;s consent before We collect and use that information.
             </p>
 
-            <h2 className="text-2xl font-bold font-mono text-lime mt-8 mb-4">
+            <h2 className="pt-6 text-2xl font-semibold tracking-heading text-white">
               Links to Other Websites
             </h2>
             <p>
@@ -171,7 +166,7 @@ const Privacy = () => (
               We have no control over and assume no responsibility for the content, privacy policies or practices of any third party sites or services.
             </p>
 
-            <h2 className="text-2xl font-bold font-mono text-lime mt-8 mb-4">
+            <h2 className="pt-6 text-2xl font-semibold tracking-heading text-white">
               Changes to this Privacy Policy
             </h2>
             <p>
@@ -184,7 +179,7 @@ const Privacy = () => (
               You are advised to review this Privacy Policy periodically for any changes. Changes to this Privacy Policy are effective when they are posted on this page.
             </p>
 
-            <h2 className="text-2xl font-bold font-mono text-lime mt-8 mb-4">
+            <h2 className="pt-6 text-2xl font-semibold tracking-heading text-white">
               Contact Us
             </h2>
             <p>
@@ -193,21 +188,19 @@ const Privacy = () => (
             <ul className="list-disc ml-6 space-y-2">
               <li>
                 By email:{' '}
-                <a href="mailto:alimakhloufj.apps@gmail.com" className="text-lime hover:text-lime-hover">
+                <a href="mailto:alimakhloufj.apps@gmail.com" className="link">
                   alimakhloufj.apps@gmail.com
                 </a>
               </li>
               <li>
                 By visiting this page on our website:{' '}
-                <Link to="/contact" className="text-lime hover:text-lime-hover">
+                <Link to="/contact" className="link">
                   http://www.oledburncare.com/contact
                 </Link>
               </li>
             </ul>
           </div>
         </article>
-      </ScrollReveal>
-    </div>
   </main>
 );
 

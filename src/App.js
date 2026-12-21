@@ -1,27 +1,31 @@
 import React, { useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Home from './pages/Home';
 import Fix from './pages/Fix';
 import Learn from './pages/Learn';
-import Faq from './pages/Faq';
+import Faq, { faqs } from './pages/Faq';
 import Contact from './pages/Contact';
 import Privacy from './pages/Privacy';
 import NotFound from './pages/NotFound';
 import Scan from './pages/Scan';
+import About from './pages/About';
+import Guides from './pages/Guides';
+import Guide from './pages/Guide';
+import { GUIDES } from './guides';
 
 const BASE_URL = 'https://www.oledburncare.com';
 
-const pageMeta = {
+export const pageMeta = {
   '/': {
-    title: 'OLED Burn-in: Fix, Prevent & Understand | OLED Burn Care',
-    description: 'Free online pixel refresh tool to fix OLED burn-in, plus a burn-in scanner and comprehensive guides. Learn what causes screen burn and how to prevent it on any OLED display.',
+    title: 'OLED Burn-in: Check, Prevent & Understand | OLED Burn Care',
+    description: 'Free browser tools to check an OLED screen for burn-in and fade temporary image retention, plus practical guides to preventing burn-in on phones, TVs and monitors.',
     jsonLd: [{
       '@context': 'https://schema.org',
       '@type': 'WebPage',
-      'name': 'OLED Burn Care — Free Burn-in Fix & Scan Tool',
-      'description': 'Free online pixel refresh tool to fix OLED burn-in, plus a burn-in scanner and comprehensive guides.',
+      'name': 'OLED Burn Care — Free Burn-in Scanner, Pixel Refresh & Guides',
+      'description': 'Free browser tools to check an OLED screen for burn-in and fade temporary image retention, plus practical guides.',
       'url': BASE_URL,
       'isPartOf': { '@type': 'WebSite', 'name': 'OLED Burn Care', 'url': BASE_URL },
       'breadcrumb': {
@@ -31,20 +35,20 @@ const pageMeta = {
     }],
   },
   '/fix': {
-    title: 'Free OLED Burn-in Pixel Refresh Tool | Fix Screen Burn Online',
-    description: 'Free online pixel refresh tool to reduce OLED burn-in. Rapidly cycles random pixels to refresh degraded OLED pixels. Fullscreen, timer, break reminders. No download required.',
+    title: 'Free OLED Pixel Refresh Tool for Image Retention | OLED Burn Care',
+    description: 'Free full-screen pixel refresh in your browser. Helps temporary OLED image retention fade; explains honestly why it cannot reverse true burn-in. Timer and break reminders, no download.',
     jsonLd: [{
       '@context': 'https://schema.org',
       '@type': 'WebPage',
-      'name': 'Free OLED Burn-in Fix Tool',
-      'description': 'Free online pixel refresh tool to reduce OLED burn-in by rapidly cycling random pixels.',
+      'name': 'Free OLED Pixel Refresh Tool',
+      'description': 'Free full-screen pixel refresh that helps temporary OLED image retention fade.',
       'url': `${BASE_URL}/fix`,
       'isPartOf': { '@type': 'WebSite', 'name': 'OLED Burn Care', 'url': BASE_URL },
       'breadcrumb': {
         '@type': 'BreadcrumbList',
         'itemListElement': [
           { '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': BASE_URL },
-          { '@type': 'ListItem', 'position': 2, 'name': 'Fix Tool', 'item': `${BASE_URL}/fix` }
+          { '@type': 'ListItem', 'position': 2, 'name': 'Pixel Refresh', 'item': `${BASE_URL}/fix` }
         ]
       }
     }],
@@ -69,12 +73,12 @@ const pageMeta = {
     }],
   },
   '/learn': {
-    title: 'What Is OLED Burn-in? Causes, Prevention & Fixes',
-    description: 'Learn what causes OLED burn-in, how it differs from image retention, prevention tips, and when to seek professional repair. Comprehensive guide for OLED and AMOLED displays.',
+    title: 'What Is OLED Burn-in? Causes, Prevention & Repair Options',
+    description: 'What causes OLED burn-in, how it differs from image retention, how to prevent it, and what your options are when it will not go away. For OLED and AMOLED phones, TVs and monitors.',
     jsonLd: [{
       '@context': 'https://schema.org',
       '@type': 'WebPage',
-      'name': 'What Is OLED Burn-in? Causes, Prevention & Fixes',
+      'name': 'What Is OLED Burn-in? Causes, Prevention & Repair Options',
       'description': 'Learn what causes OLED burn-in, how it differs from image retention, and how to prevent it.',
       'url': `${BASE_URL}/learn`,
       'isPartOf': { '@type': 'WebSite', 'name': 'OLED Burn Care', 'url': BASE_URL },
@@ -103,67 +107,15 @@ const pageMeta = {
   },
   '/faq': {
     title: 'OLED Burn-in FAQ: Common Questions & Answers',
-    description: 'Frequently asked questions about OLED burn-in. Learn whether burn-in is permanent, how to fix it, prevention tips, warranty coverage, and more.',
+    description: 'Frequently asked questions about OLED burn-in: whether it is permanent, what pixel refresh can and cannot do, prevention, warranty coverage, and more.',
     jsonLd: [{
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
-      'mainEntity': [
-        {
-          '@type': 'Question',
-          'name': 'Is burn-in the same as image retention?',
-          'acceptedAnswer': { '@type': 'Answer', 'text': 'No. Image retention is temporary — a faint ghost image that fades within minutes to hours. Burn-in is permanent uneven pixel wear that persists regardless of what is displayed. Both can be improved with pixel refresh, but burn-in takes longer to address and may not fully resolve.' }
-        },
-        {
-          '@type': 'Question',
-          'name': 'Can OLED burn-in actually be fixed?',
-          'acceptedAnswer': { '@type': 'Answer', 'text': 'Mild burn-in and image retention can often be reduced with pixel refresh techniques like our free Fix Tool, which rapidly cycles random pixels to stimulate equal wear. Deep, long-standing burn-in may be permanent, but pixel refresh can still make it less noticeable.' }
-        },
-        {
-          '@type': 'Question',
-          'name': 'How does the pixel refresh Fix Tool work?',
-          'acceptedAnswer': { '@type': 'Answer', 'text': 'The Fix Tool displays rapidly cycling random pixel colors across your entire screen. This stimulates all OLED pixels equally, helping to normalize the uneven degradation that causes visible burn-in.' }
-        },
-        {
-          '@type': 'Question',
-          'name': 'Does dark mode really help prevent burn-in?',
-          'acceptedAnswer': { '@type': 'Answer', 'text': 'Yes, significantly. In OLED technology, black pixels are completely off — they emit no light and experience no degradation. Dark mode means fewer pixels are active, which directly reduces uneven wear.' }
-        },
-        {
-          '@type': 'Question',
-          'name': 'Should I be worried about burn-in on a new phone?',
-          'acceptedAnswer': { '@type': 'Answer', 'text': 'Modern OLED panels have improved significantly in burn-in resistance. Most users will never notice burn-in during a typical 2-3 year device lifespan if they follow basic prevention tips.' }
-        },
-        {
-          '@type': 'Question',
-          'name': 'Is OLED burn-in covered under warranty?',
-          'acceptedAnswer': { '@type': 'Answer', 'text': 'It varies by manufacturer and region. Some consider burn-in normal wear. Others have been known to replace screens with severe burn-in within the warranty period. Check your specific warranty terms.' }
-        },
-        {
-          '@type': 'Question',
-          'name': 'What is the difference between the web Fix Tool and the Android app?',
-          'acceptedAnswer': { '@type': 'Answer', 'text': 'The web Fix Tool offers a pixel refresh mode and a burn-in scanner that work in your browser. The Android app adds Scan Mode to detect burn-in, Prevention Mode for custom overlays, and Screen Off Mode with anti-drift protection.' }
-        },
-        {
-          '@type': 'Question',
-          'name': 'Will running the Fix Tool damage my screen?',
-          'acceptedAnswer': { '@type': 'Answer', 'text': 'The Fix Tool exercises pixels at high intensity, similar to built-in pixel refresh features. It will not damage your screen, but we recommend taking breaks every 30 minutes.' }
-        },
-        {
-          '@type': 'Question',
-          'name': 'What is the best brightness level for preventing burn-in?',
-          'acceptedAnswer': { '@type': 'Answer', 'text': 'Keep brightness between 30-60% for daily use. Below 30% can stress pixels, while above 70% accelerates aging. Auto-brightness is ideal.' }
-        },
-        {
-          '@type': 'Question',
-          'name': 'Can burn-in happen on TVs and monitors too?',
-          'acceptedAnswer': { '@type': 'Answer', 'text': 'Yes. Any OLED display can experience burn-in — phones, tablets, TVs, and monitors. The same prevention principles apply.' }
-        },
-        {
-          '@type': 'Question',
-          'name': 'How do I know if I have burn-in or just image retention?',
-          'acceptedAnswer': { '@type': 'Answer', 'text': 'Display a solid white or gray screen and look for faint ghost images. If the ghost disappears within minutes to hours, it is image retention. If it persists for days, it is burn-in. Our Scan Tool can help you check.' }
-        }
-      ]
+      'mainEntity': faqs.map((f) => ({
+        '@type': 'Question',
+        'name': f.question,
+        'acceptedAnswer': { '@type': 'Answer', 'text': f.answer },
+      })),
     }, {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
@@ -202,20 +154,94 @@ const pageMeta = {
       'isPartOf': { '@type': 'WebSite', 'name': 'OLED Burn Care', 'url': BASE_URL },
     }],
   },
+  '/about': {
+    title: 'About OLED Burn Care',
+    description: 'Who runs OLED Burn Care, why it exists, how the free burn-in scanner and pixel refresh tools work, what they cannot do, and how to get in touch.',
+    jsonLd: [{
+      '@context': 'https://schema.org',
+      '@type': 'AboutPage',
+      'name': 'About OLED Burn Care',
+      'url': `${BASE_URL}/about`,
+      'isPartOf': { '@type': 'WebSite', 'name': 'OLED Burn Care', 'url': BASE_URL },
+      'breadcrumb': {
+        '@type': 'BreadcrumbList',
+        'itemListElement': [
+          { '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': BASE_URL },
+          { '@type': 'ListItem', 'position': 2, 'name': 'About', 'item': `${BASE_URL}/about` }
+        ]
+      }
+    }],
+  },
+  '/guides': {
+    title: 'OLED Burn-in Guides | OLED Burn Care',
+    description: 'Practical guides to OLED burn-in: telling it from image retention, what actually reduces it, and the settings that slow it down on Samsung, Pixel and iPhone, OLED TVs and monitors.',
+    jsonLd: [{
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      'name': 'OLED Burn-in Guides',
+      'url': `${BASE_URL}/guides`,
+      'isPartOf': { '@type': 'WebSite', 'name': 'OLED Burn Care', 'url': BASE_URL },
+      'hasPart': GUIDES.map((g) => ({ '@type': 'Article', 'headline': g.title, 'url': `${BASE_URL}/guides/${g.slug}` })),
+      'breadcrumb': {
+        '@type': 'BreadcrumbList',
+        'itemListElement': [
+          { '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': BASE_URL },
+          { '@type': 'ListItem', 'position': 2, 'name': 'Guides', 'item': `${BASE_URL}/guides` }
+        ]
+      }
+    }],
+  },
+  ...Object.fromEntries(
+    GUIDES.map((g) => [
+      `/guides/${g.slug}`,
+      {
+        title: g.metaTitle,
+        description: g.description,
+        jsonLd: [{
+          '@context': 'https://schema.org',
+          '@type': 'Article',
+          'headline': g.title,
+          'description': g.description,
+          'url': `${BASE_URL}/guides/${g.slug}`,
+          'mainEntityOfPage': `${BASE_URL}/guides/${g.slug}`,
+          'datePublished': g.published,
+          'dateModified': g.updated,
+          'author': { '@type': 'Organization', 'name': 'OLED Burn Care', 'url': `${BASE_URL}/about` },
+          'publisher': {
+            '@type': 'Organization',
+            'name': 'OLED Burn Care',
+            'logo': { '@type': 'ImageObject', 'url': `${BASE_URL}/app_icon.png` }
+          },
+        }, {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          'itemListElement': [
+            { '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': BASE_URL },
+            { '@type': 'ListItem', 'position': 2, 'name': 'Guides', 'item': `${BASE_URL}/guides` },
+            { '@type': 'ListItem', 'position': 3, 'name': g.shortTitle, 'item': `${BASE_URL}/guides/${g.slug}` }
+          ]
+        }],
+      },
+    ])
+  ),
 };
 
+// New page: start at the top, or at the section named in the link (e.g. /learn#prevention).
 const ScrollToTop = () => {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
+    const target = hash ? document.getElementById(decodeURIComponent(hash.slice(1))) : null;
+    if (target) target.scrollIntoView();
+    else window.scrollTo(0, 0);
+  }, [pathname, hash]);
   return null;
 };
 
 const DocumentMeta = () => {
   const { pathname } = useLocation();
   useEffect(() => {
-    const meta = pageMeta[pathname] || pageMeta['/'];
+    const path = pathname.replace(/\/+$/, '') || '/';
+    const meta = pageMeta[path] || pageMeta['/'];
     document.title = meta.title;
 
     let desc = document.querySelector('meta[name="description"]');
@@ -232,7 +258,7 @@ const DocumentMeta = () => {
       canonical.rel = 'canonical';
       document.head.appendChild(canonical);
     }
-    canonical.href = `${BASE_URL}${pathname}`;
+    canonical.href = `${BASE_URL}${path === '/' ? '/' : path}`;
 
     let prevLdScripts = document.querySelectorAll('script[data-dynamic-ld]');
     prevLdScripts.forEach(s => s.remove());
@@ -251,11 +277,13 @@ const DocumentMeta = () => {
   return null;
 };
 
+// The router is supplied by the caller: BrowserRouter in src/index.js,
+// StaticRouter in src/prerender-entry.js (build-time prerendering).
 const App = () => (
-  <Router>
+  <>
     <ScrollToTop />
     <DocumentMeta />
-    <div className="min-h-screen bg-void">
+    <div className="flex min-h-screen flex-col bg-ink">
       <Navbar />
       <Routes>
         <Route path="/" element={<Home />} />
@@ -265,11 +293,14 @@ const App = () => (
         <Route path="/faq" element={<Faq />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/privacy-policy" element={<Privacy />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/guides" element={<Guides />} />
+        <Route path="/guides/:slug" element={<Guide />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
       <Footer />
     </div>
-  </Router>
+  </>
 );
 
 export default App;

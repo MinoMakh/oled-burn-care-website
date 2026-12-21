@@ -1,32 +1,36 @@
-import React, { useState } from 'react';
+import React, { useId, useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 
+// One question with an answer that opens below it. The answer stays in the page while closed
+// (collapsed to zero height), so search engines and in-page search still find it.
 const Accordion = ({ question, answer }) => {
   const [open, setOpen] = useState(false);
+  const id = useId();
 
   return (
-    <div className="border border-border rounded-lg overflow-hidden glass-card-hover">
-      <button
-        onClick={() => setOpen(!open)}
-        className="w-full flex justify-between items-center p-5 text-left hover:bg-lime/5 transition-colors"
-        aria-expanded={open}
-      >
-        <h3 className="text-white font-mono font-semibold text-sm sm:text-base pr-4">
+    <div className="border-b border-line">
+      <h3 className="m-0">
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          aria-expanded={open}
+          aria-controls={`${id}-answer`}
+          className="flex w-full items-center justify-between gap-6 py-5 text-left text-[17px] font-medium text-white"
+        >
           {question}
-        </h3>
-        <ChevronDown
-          className={`w-5 h-5 text-lime flex-shrink-0 transition-transform duration-300 ${
-            open ? 'rotate-180' : ''
-          }`}
-        />
-      </button>
+          <ChevronDown
+            aria-hidden="true"
+            className={`h-5 w-5 flex-none text-faint transition-transform duration-200 ease-out motion-reduce:transition-none ${open ? 'rotate-180' : ''}`}
+          />
+        </button>
+      </h3>
       <div
-        className={`overflow-hidden transition-all duration-300 ease-in-out ${
-          open ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
-        }`}
+        id={`${id}-answer`}
+        className={`grid transition-[grid-template-rows] duration-200 ease-out motion-reduce:transition-none ${open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}
+        inert={!open}
       >
-        <div className="px-5 pb-5 text-muted leading-relaxed text-sm sm:text-base">
-          {answer}
+        <div className="overflow-hidden">
+          <p className="max-w-[65ch] pb-6 text-dim">{answer}</p>
         </div>
       </div>
     </div>
